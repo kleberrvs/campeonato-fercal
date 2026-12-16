@@ -44,7 +44,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 #adm{background:var(--y);color:#1a1400}
 .hcd{justify-self:end;display:flex;align-items:center;gap:5px;background:#ffd200;color:#1a1400;border-radius:12px;padding:5px 8px 5px 12px;font-weight:700;font-size:13px;box-shadow:0 2px 10px #0003}
 .hcd:empty{display:none}
-.hcd b{background:#fff;color:#0f1a14;border-radius:8px;padding:3px 7px;font-size:17px;font-weight:800;text-align:center;line-height:1.1;min-width:42px}
+.hcd b{font-variant-numeric:tabular-nums;background:#fff;color:#0f1a14;border-radius:8px;padding:3px 7px;font-size:17px;font-weight:800;text-align:center;line-height:1.1;min-width:42px}
 .hcd b small{display:block;font-size:10px;font-weight:600;color:#555}
 .hcd .live{font-weight:800;padding:2px 4px}
 @media(max-width:720px){.bar{grid-template-columns:minmax(0,1fr) auto;min-height:56px}.bar>span{display:none}.logo{text-align:left;font-size:19px}.hcd{padding:4px 6px}.hcd>span{display:none}.hcd b{font-size:15px;min-width:34px;padding:2px 5px}}
@@ -592,7 +592,7 @@ function rHero(){
 }
 function dt(){const [y,m,d]=(cfg.data||DEF.data).split('-').map(Number),[H,M]=(cfg.hora||'08:00').split(':').map(Number);return new Date(y,m-1,d,H||0,M||0)}
 function rCd(){const ms=dt()-new Date();
-  if(ms>0){const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;$('hcd').innerHTML='<span>Faltam</span>'+[[d,'dias'],[h,'horas'],[m,'min']].map(([n,l])=>`<b>${n}<small>${l}</small></b>`).join('')}
+  if(ms>0){const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sg=Math.floor(ms/1e3)%60,z=n=>String(n).padStart(2,'0');$('hcd').innerHTML='<span>Faltam</span>'+[[d,'dias'],[z(h),'horas'],[z(m),'min'],[z(sg),'seg']].map(([n,l])=>`<b>${n}<small>${l}</small></b>`).join('')}
   else{const live=[...GR,...KO].some(g=>J(g.id).st==='live'),fim=J('fin').st==='fim';$('hcd').innerHTML=fim?'':live?'<span class="live">● Ao vivo</span>':''}
   if(ms<=0){$('cd').innerHTML='';return}
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
@@ -711,7 +711,7 @@ function rDestaque(){
   $('side').innerHTML=[...cards,...extra].slice(0,2).join('');
 }
 const render0=render;render=()=>{render0();rSort();rDestaque()};
-buildGR();render();setInterval(rCd,20000);
+buildGR();render();setInterval(rCd,1000);
 
 // ---- banco ao vivo (Firebase) ----
 (async()=>{

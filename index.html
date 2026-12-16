@@ -219,7 +219,7 @@ td.pos{font-weight:800;color:var(--mut)}
 .jog li{padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 .jog li::marker{color:var(--mut);font-weight:600}
 .jog li small{color:var(--mut);margin-left:8px}
-.pg{font-size:.95em}
+.pago{font-size:.95em}
 .jog li.vg{color:#9aa39d;font-style:italic}
 .esp{margin:36px 0 4px;font-size:22px;color:var(--gt)}
 .sort{background:var(--g);color:#fff}
@@ -681,9 +681,9 @@ $('sList').onclick=()=>{const c=novoCfg();const L=$('sNomes').value.split('\n').
 $('sSave').onclick=()=>{if(!draw)return;const c=novoCfg();c.times.forEach((t,i)=>t.jogadores=draw[i]);c.sorteio=Date.now();cfg=c;render();if(adm)fillAdmin();put('config/geral',c).then(()=>{toast('Elencos salvos nas seleções');$('sGrid').innerHTML=''})};
 function rSort(){
   const ins=cfg.inscritos||[],vagas=cfg.times.length*7,tm={};cfg.times.forEach(t=>(t.jogadores||[]).forEach(p=>tm[p]=t.nome));
-  const np=ins.filter(n=>(cfg.pagos||[]).includes(n)).length;$('sortInfo').innerHTML=ins.length?`Confirmados até agora: ${Math.min(ins.length,vagas)} de ${vagas}${ins.length<vagas?` · faltam ${vagas-ins.length}`:''} · <span class="pg">💵</span> = já pagou (${np})`:'A lista de jogadores sai em breve.';
+  const np=ins.filter(n=>(cfg.pagos||[]).includes(n)).length;$('sortInfo').innerHTML=ins.length?`Confirmados até agora: ${Math.min(ins.length,vagas)} de ${vagas}${ins.length<vagas?` · faltam ${vagas-ins.length}`:''} · <span class="pago">💵</span> = já pagou (${np})`:'A lista de jogadores sai em breve.';
   $('jogTit').textContent=vagas+' Jogadores';
-  const pg=new Set(cfg.pagos||[]);const li=n=>`<li>${esc(n)}${pg.has(n)?' <span class="pg" title="Já pagou" aria-label="já pagou">💵</span>':''}${tm[n]?`<small>${esc(tm[n])}</small>`:''}</li>`;
+  const pg=new Set(cfg.pagos||[]);const li=n=>`<li>${esc(n)}${pg.has(n)?' <span class="pago" title="Já pagou" aria-label="já pagou">💵</span>':''}${tm[n]?`<small>${esc(tm[n])}</small>`:''}</li>`;
   const conf=ins.slice(0,vagas),esp=ins.slice(vagas);
   $('jogList').innerHTML=conf.map(li).join('')+Array.from({length:Math.max(0,vagas-conf.length)},()=>'<li class="vg">Vaga aberta</li>').join('');
   $('espList').innerHTML=esp.length?esp.map(li).join(''):'<li class="vg" style="list-style:none;margin-left:-2.2em">Ninguém na lista de espera ainda</li>';

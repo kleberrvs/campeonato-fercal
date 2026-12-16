@@ -125,7 +125,9 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 .tj tr.lv td{background:#fff1ee!important}
 .tj tr.gr td{white-space:normal;font-size:13px;color:var(--mut);background:#fff!important;padding-top:0;text-align:center}
 .tj tr.fs td{background:var(--g)!important;color:#fff;font-weight:700;text-align:center;padding:5px}
-@media(max-width:640px){.tj .st2{display:none}.tj .ta .fl,.tj .tb .fl{width:22px;height:15px;margin:0 4px}.tj .c{width:auto;font-size:12px}.tj td{padding:8px 4px}.tj .sc{width:80px}.tj .sc span{width:26px;height:26px;line-height:24px}.tj .ta,.tj .tb{font-size:14px;white-space:normal}}
+.tj .cS{display:none}
+@media(max-width:400px){.tj .ta,.tj .tb{font-size:12.5px!important}.tj .ta .fl,.tj .tb .fl{width:18px!important;height:12px!important;margin:0 3px!important}.tj td{padding:7px 2px!important}}
+@media(max-width:640px){.tj .st2{display:none}.tj .ta .fl,.tj .tb .fl{width:22px;height:15px;margin:0 4px}.tj .c{width:auto;font-size:12px}.tj td{padding:8px 4px}.tj .sc{width:80px}.tj .sc span{width:26px;height:26px;line-height:24px}.tj .ta,.tj .tb{font-size:14px;white-space:nowrap}.tj .cL{display:none}.tj .cS{display:inline}.tj .c{font-weight:700;width:28px;padding-left:8px}.tj .h{width:52px}.tj .sc{width:72px}.tj .sc span{width:24px;height:24px;line-height:22px;font-size:15px}.tj .sc i{margin:0 3px}}
 .campos,.slot{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .campos{position:sticky;top:104px;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--g)}
 .campos b{text-align:center;font-size:18px;font-weight:800;color:#fff;background:var(--g);border-radius:8px;padding:6px}
@@ -520,7 +522,7 @@ function tabelaJogos(){
     const nm=(T,c)=>T?esc(T.nome):esc(LBL[c]||'A definir'),fl=T=>T?flag(T.flag,T.cor):'';
     const pen=k&&st&&a===b&&((j.penA|0)+(j.penB|0))>0?`<small class="pn">pên. ${j.penA|0} x ${j.penB|0}</small>`:'';
     const gl=['A','B'].flatMap(x=>(j['gols'+x]||[]));
-    return `<tr class="${st==='live'?'lv':st==='fim'?'fm':''}"><td class="c">Campo ${esc(j.campo||g.campo)}</td><td class="h">${esc(hh(h))}<small>até ${esc(hh(addMin(h,jm)))}</small></td>
+    return `<tr class="${st==='live'?'lv':st==='fim'?'fm':''}"><td class="c"><span class="cL">Campo </span><span class="cS">C</span>${esc(j.campo||g.campo)}</td><td class="h">${esc(hh(h))}<small>até ${esc(hh(addMin(h,jm)))}</small></td>
       <td class="ta">${nm(A,g.a)} ${fl(A)}</td><td class="sc"><span>${st?a:''}</span><i>x</i><span>${st?b:''}</span>${pen}</td><td class="tb">${fl(B)} ${nm(B,g.b)}</td>
       <td class="st2">${st==='live'?'<em>● Ao vivo</em>':st==='fim'?'Encerrado':''}</td></tr>${gl.length?`<tr class="gr"><td colspan="6">⚽ ${gl.map(esc).join(' · ')}</td></tr>`:''}`};
   let h='';const mr=Math.max(0,...GR.map(g=>g.rod));

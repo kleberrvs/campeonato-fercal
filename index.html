@@ -219,6 +219,7 @@ td.pos{font-weight:800;color:var(--mut)}
 .jog li{padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 .jog li::marker{color:var(--mut);font-weight:600}
 .jog li small{color:var(--mut);margin-left:8px}
+.pg{font-size:.95em}
 .jog li.vg{color:#9aa39d;font-style:italic}
 .esp{margin:36px 0 4px;font-size:22px;color:var(--gt)}
 .sort{background:var(--g);color:#fff}
@@ -340,7 +341,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
       <div class="cols">
         <div class="box">
           <h3>Editar lista de jogadores</h3>
-          <label for="sNomes">Um nome por linha. Do 43º em diante vai para a lista de espera.</label>
+          <label for="sNomes">Um nome por linha. Escreva "pg" no fim de quem já pagou. Do 43º em diante vai para a lista de espera.</label>
           <textarea id="sNomes" rows="12" placeholder="Um nome por linha"></textarea>
           <button id="sList" class="y" style="margin-top:10px">Salvar lista</button>
           <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Sortear elencos (opcional)</summary>
@@ -426,7 +427,7 @@ function flag(code,cor){
 }
 
 const T0=[['t1','Brasil','bra','Amarela','#f2c400'],['t2','Argentina','arg','Azul','#74acdf'],['t3','Portugal','por','Vermelha','#da291c'],['t4','França','fra','Azul','#0055a4'],['t5','México','mex','Verde','#006847'],['t6','Inglaterra','ing','Branca','#cfcfcf']];
-const DEF={nome:'Campeonato da Fercal',data:'2026-12-27',hora:'08:00',jogo:12,troca:8,local:'Fercal',inscritos:['Diair', 'DD', 'Sandro', 'Robert', 'Herbert', 'Lucas', 'Breno', 'Delmir', 'Caixa', 'Jemilson', 'Vinicius', 'Dudu', 'Eduardo', 'Pedro', 'Jonathas', 'Jonathan', 'Josafá', 'Rainan', 'Ryan', 'Fabio', 'Kennedy', 'Xuxinha', 'Ivan', 'Wandim', 'Guilherme', 'Alex', 'Bruno', 'Junior (Cambinha)', 'Vitor Gabriel', 'Felipe', 'Paulinho Arranca Toco', 'Matheus', 'Kleber', 'Leandro Dé'],times:T0.map(([id,nome,flag,camisa,cor])=>({id,nome,flag,camisa,cor,jogadores:[]}))};
+const DEF={nome:'Campeonato da Fercal',data:'2026-12-27',hora:'08:00',jogo:12,troca:8,local:'Fercal',inscritos:['Diair', 'DD', 'Sandro', 'Robert', 'Herbert', 'Lucas', 'Breno', 'Delmir', 'Caixa', 'Jemilson', 'Vinicius', 'Dudu', 'Eduardo', 'Pedro', 'Jonathas', 'Jonathan', 'Guilherme', 'Rainan', 'Ryan', 'Fabio', 'Kennedy', 'Xuxinha', 'Ivan', 'Wandim', 'Guilerme', 'Alex', 'Bruno', 'Junior (Cambinha)', 'Vitor Gabriel', 'Felipe', 'Paulinho Arranca Toco', 'Matheus', 'Kleber', 'Deco', 'Hycaro'],pagos:['Diair', 'Sandro', 'Robert', 'Lucas', 'Breno', 'Vinicius', 'Jonathas', 'Rainan', 'Fabio', 'Kennedy', 'Ivan', 'Felipe', 'Matheus', 'Kleber'],times:T0.map(([id,nome,flag,camisa,cor])=>({id,nome,flag,camisa,cor,jogadores:[]}))};
 
 // fase de grupos: todos contra todos (método do círculo), 2 campos, jogos de cfg.dur minutos
 let GR=[];
@@ -676,17 +677,17 @@ $('sGo').onclick=()=>{
   let i=0;const show=()=>{$('sGrid').innerHTML=cfg.times.map((t,x)=>cardTime(t,draw[x])).join('')};show();
   const step=()=>{if(i>=seq.length){$('sGo').disabled=false;$('sSave').disabled=false;$('sGo').textContent='Sortear de novo';return}const [t,n]=seq[i++];draw[t].push(n);show();setTimeout(step,matchMedia('(prefers-reduced-motion:reduce)').matches?0:450)};step();
 };
-$('sList').onclick=()=>{const c=novoCfg();c.inscritos=$('sNomes').value.split('\n').map(x=>x.trim()).filter(Boolean);cfg=c;render();put('config/geral',c).then(()=>toast('Lista de jogadores salva'))};
+$('sList').onclick=()=>{const c=novoCfg();const L=$('sNomes').value.split('\n').map(x=>x.replace(/[✅]/g,'').replace(/^\s*\d+\s*[.)-]\s*/,'').trim()).filter(Boolean);c.inscritos=L.map(x=>x.replace(/\s+pg$/i,'').trim());c.pagos=L.filter(x=>/\s+pg$/i.test(x)).map(x=>x.replace(/\s+pg$/i,'').trim());cfg=c;render();put('config/geral',c).then(()=>toast('Lista de jogadores salva'))};
 $('sSave').onclick=()=>{if(!draw)return;const c=novoCfg();c.times.forEach((t,i)=>t.jogadores=draw[i]);c.sorteio=Date.now();cfg=c;render();if(adm)fillAdmin();put('config/geral',c).then(()=>{toast('Elencos salvos nas seleções');$('sGrid').innerHTML=''})};
 function rSort(){
   const ins=cfg.inscritos||[],vagas=cfg.times.length*7,tm={};cfg.times.forEach(t=>(t.jogadores||[]).forEach(p=>tm[p]=t.nome));
-  $('sortInfo').textContent=ins.length?`Confirmados até agora: ${ins.length} de ${vagas}${ins.length<vagas?` · faltam ${vagas-ins.length}`:''}`:'A lista de jogadores sai em breve.';
+  const np=ins.filter(n=>(cfg.pagos||[]).includes(n)).length;$('sortInfo').innerHTML=ins.length?`Confirmados até agora: ${Math.min(ins.length,vagas)} de ${vagas}${ins.length<vagas?` · faltam ${vagas-ins.length}`:''} · <span class="pg">💵</span> = já pagou (${np})`:'A lista de jogadores sai em breve.';
   $('jogTit').textContent=vagas+' Jogadores';
-  const li=n=>`<li>${esc(n)}${tm[n]?`<small>${esc(tm[n])}</small>`:''}</li>`;
+  const pg=new Set(cfg.pagos||[]);const li=n=>`<li>${esc(n)}${pg.has(n)?' <span class="pg" title="Já pagou" aria-label="já pagou">💵</span>':''}${tm[n]?`<small>${esc(tm[n])}</small>`:''}</li>`;
   const conf=ins.slice(0,vagas),esp=ins.slice(vagas);
   $('jogList').innerHTML=conf.map(li).join('')+Array.from({length:Math.max(0,vagas-conf.length)},()=>'<li class="vg">Vaga aberta</li>').join('');
   $('espList').innerHTML=esp.length?esp.map(li).join(''):'<li class="vg" style="list-style:none;margin-left:-2.2em">Ninguém na lista de espera ainda</li>';
-  if(adm&&!$('sNomes').value&&ins.length)$('sNomes').value=ins.join('\n');
+  if(adm&&!$('sNomes').value&&ins.length)$('sNomes').value=ins.map(n=>(cfg.pagos||[]).includes(n)?n+' pg':n).join('\n');
   if(!(draw&&adm))$('sGrid').innerHTML='';
 }
 

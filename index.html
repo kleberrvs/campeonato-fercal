@@ -217,6 +217,8 @@ td.pos{font-weight:800;color:var(--mut)}
 .jog li{padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
 .jog li::marker{color:var(--mut);font-weight:600}
 .jog li small{color:var(--mut);margin-left:8px}
+.jog li.vg{color:#9aa39d;font-style:italic}
+.esp{margin:36px 0 4px;font-size:22px;color:var(--gt)}
 .sort{background:var(--g);color:#fff}
 .sort .time{color:var(--ink)}
 .sort .small{color:#cfe3d6}
@@ -326,14 +328,17 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 
 <section id="jogadores" style="padding-top:0">
   <div class="wrap">
-    <h2>Jogadores</h2>
+    <h2 id="jogTit">42 Jogadores</h2>
     <p class="small" id="sortInfo">Lista de confirmados do campeonato.</p>
     <ol class="jog" id="jogList"></ol>
+    <h3 class="esp">Lista de espera</h3>
+    <p class="small">Se alguém confirmado não puder ir, a vaga passa para o primeiro da lista de espera.</p>
+    <ol class="jog" id="espList"></ol>
     <div id="sortAdm" hidden>
       <div class="cols">
         <div class="box">
           <h3>Editar lista de jogadores</h3>
-          <label for="sNomes">Um nome por linha</label>
+          <label for="sNomes">Um nome por linha. Do 43º em diante vai para a lista de espera.</label>
           <textarea id="sNomes" rows="12" placeholder="Um nome por linha"></textarea>
           <button id="sList" class="y" style="margin-top:10px">Salvar lista</button>
           <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Sortear elencos (opcional)</summary>
@@ -674,7 +679,11 @@ $('sSave').onclick=()=>{if(!draw)return;const c=novoCfg();c.times.forEach((t,i)=
 function rSort(){
   const ins=cfg.inscritos||[],vagas=cfg.times.length*7,tm={};cfg.times.forEach(t=>(t.jogadores||[]).forEach(p=>tm[p]=t.nome));
   $('sortInfo').textContent=ins.length?`Confirmados até agora: ${ins.length} de ${vagas}${ins.length<vagas?` · faltam ${vagas-ins.length}`:''}`:'A lista de jogadores sai em breve.';
-  $('jogList').innerHTML=ins.map(n=>`<li>${esc(n)}${tm[n]?`<small>${esc(tm[n])}</small>`:''}</li>`).join('');
+  $('jogTit').textContent=vagas+' Jogadores';
+  const li=n=>`<li>${esc(n)}${tm[n]?`<small>${esc(tm[n])}</small>`:''}</li>`;
+  const conf=ins.slice(0,vagas),esp=ins.slice(vagas);
+  $('jogList').innerHTML=conf.map(li).join('')+Array.from({length:Math.max(0,vagas-conf.length)},()=>'<li class="vg">Vaga aberta</li>').join('');
+  $('espList').innerHTML=esp.length?esp.map(li).join(''):'<li class="vg" style="list-style:none;margin-left:-2.2em">Ninguém na lista de espera ainda</li>';
   if(adm&&!$('sNomes').value&&ins.length)$('sNomes').value=ins.join('\n');
   if(!(draw&&adm))$('sGrid').innerHTML='';
 }

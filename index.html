@@ -118,14 +118,14 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 .tj .c{color:var(--mut);font-size:14px;width:80px;text-align:left}
 .tj .h{font-weight:700;width:76px;text-align:left}.tj .h small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
 .tj .ta{text-align:right;font-weight:700}.tj .tb{text-align:left;font-weight:700}
-.tj .ta .fl,.tj .tb .fl{display:inline-block;vertical-align:middle;width:26px;height:18px;margin:0 6px}
+.tj .ta .fl,.tj .tb .fl{display:inline-block;vertical-align:middle;width:30px;height:20px;margin:0 7px}
 .tj .sc{width:96px;text-align:center}.tj .sc span{display:inline-block;width:30px;height:30px;line-height:28px;border:1.5px solid #999;border-radius:4px;font-weight:800;font-size:17px;background:#fff}
 .tj .sc i{font-style:normal;margin:0 6px;color:var(--mut)}.tj .pn{display:block;font-size:11px;color:var(--mut)}
 .tj .st2{width:92px;font-size:13px;color:var(--mut);text-align:right}.tj .st2 em{color:var(--r);font-style:normal;font-weight:800}
 .tj tr.lv td{background:#fff1ee!important}
 .tj tr.gr td{white-space:normal;font-size:13px;color:var(--mut);background:#fff!important;padding-top:0;text-align:center}
 .tj tr.fs td{background:var(--g)!important;color:#fff;font-weight:700;text-align:center;padding:5px}
-@media(max-width:640px){.tj .st2{display:none}.tj .ta .fl,.tj .tb .fl{display:none}.tj .c{width:auto;font-size:12px}.tj td{padding:8px 4px}.tj .sc{width:80px}.tj .sc span{width:26px;height:26px;line-height:24px}.tj .ta,.tj .tb{font-size:14px;white-space:normal}}
+@media(max-width:640px){.tj .st2{display:none}.tj .ta .fl,.tj .tb .fl{width:22px;height:15px;margin:0 4px}.tj .c{width:auto;font-size:12px}.tj td{padding:8px 4px}.tj .sc{width:80px}.tj .sc span{width:26px;height:26px;line-height:24px}.tj .ta,.tj .tb{font-size:14px;white-space:normal}}
 .campos,.slot{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
 .campos{position:sticky;top:104px;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--g)}
 .campos b{text-align:center;font-size:18px;font-weight:800;color:#fff;background:var(--g);border-radius:8px;padding:6px}
@@ -397,19 +397,19 @@ function flag(code,cor){
   const h=(a,b,c)=>s(`<rect width="30" height="7" fill="${a}"/><rect y="6.6" width="30" height="7" fill="${b}"/><rect y="13.3" width="30" height="6.7" fill="${c}"/>`);
   const v=(a,b,c)=>s(`<rect width="10" height="20" fill="${a}"/><rect x="9.9" width="10.2" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`);
   switch(code){
-    case'por':return s('<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="4" fill="#ffe900"/><circle cx="12" cy="10" r="2.4" fill="#da291c"/>');
+    case'por':return s('<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="4.2" fill="none" stroke="#ffe900" stroke-width="1.3"/><path d="M10 7.6h4v3.4a2 2 0 0 1-4 0z" fill="#fff" stroke="#da291c" stroke-width=".7"/><circle cx="12" cy="9.6" r=".7" fill="#003399"/>');
     case'fra':return v('#0055a4','#fff','#ef4135');
     case'mar':return s('<rect width="30" height="20" fill="#c1272d"/><polygon points="15,4.5 16.6,9.5 21.6,9.5 17.5,12.5 19.1,17.4 15,14.4 10.9,17.4 12.5,12.5 8.4,9.5 13.4,9.5" fill="none" stroke="#006233" stroke-width="1.2"/>');
-    case'bra':return s('<rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.5 27,10 15,17.5 3,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/>');
-    case'ing':return s('<rect width="30" height="20" fill="#fff"/><rect x="12.5" width="5" height="20" fill="#ce1124"/><rect y="7.5" width="30" height="5" fill="#ce1124"/>');
-    case'arg':return h('#74acdf','#fff','#74acdf').replace('</svg>','<circle cx="15" cy="10" r="2.2" fill="#f6b40e"/></svg>');
+    case'bra':return s('<rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.4,10 15,17.8 2.6,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.8 9.2q4.4-1.2 8.4 1.6" fill="none" stroke="#fff" stroke-width=".8"/><circle cx="13.6" cy="11.6" r=".35" fill="#fff"/><circle cx="16.2" cy="12.3" r=".35" fill="#fff"/><circle cx="15" cy="13.2" r=".3" fill="#fff"/>');
+    case'ing':return s('<rect width="30" height="20" fill="#fff"/><rect x="12.6" width="4.8" height="20" fill="#ce1124"/><rect y="7.6" width="30" height="4.8" fill="#ce1124"/>');
+    case'arg':return h('#74acdf','#fff','#74acdf').replace('</svg>','<g stroke="#c7861f" stroke-width=".5">'+[0,45,90,135].map(a=>`<line x1="12.3" y1="10" x2="17.7" y2="10" transform="rotate(${a} 15 10)"/>`).join('')+'</g><circle cx="15" cy="10" r="1.8" fill="#f6b40e" stroke="#c7861f" stroke-width=".4"/></svg>');
     case'hol':return h('#ae1c28','#fff','#21468b');
     case'ale':return h('#000','#dd0000','#ffce00');
     case'esp':return s('<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>');
     case'ita':return v('#009246','#fff','#ce2b37');
     case'bel':return v('#000','#fdda24','#ef3340');
     case'jap':return s('<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#bc002d"/>');
-    case'mex':return v('#006847','#fff','#ce1126');
+    case'mex':return v('#006847','#fff','#ce1126').replace('</svg>','<ellipse cx="15" cy="10.8" rx="2.4" ry="1.4" fill="none" stroke="#5b8a3c" stroke-width=".7"/><circle cx="15" cy="9.2" r="1.5" fill="#8c5a2b"/></svg>');
     case'cro':return h('#ff0000','#fff','#171796');
     case'uru':return s('<rect width="30" height="20" fill="#fff"/>'+[2.2,6.7,11.1,15.5].map(y=>`<rect y="${y}" width="30" height="2.2" fill="#0038a8"/>`).join('')+'<rect width="12" height="11" fill="#fff"/><circle cx="6" cy="5.5" r="3" fill="#fcd116"/>');
     default:return s(`<rect width="30" height="20" fill="${/^#[0-9a-f]{3,8}$/i.test(cor||'')?cor:'#888'}"/>`);

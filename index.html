@@ -127,6 +127,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 .tj tr.gr td{white-space:normal;font-size:13px;color:var(--mut);background:#fff!important;padding-top:0;text-align:center}
 .tj tr.fs td{background:var(--g)!important;color:#fff;font-weight:700;text-align:center;padding:5px}
 .tj .cS{display:none}
+@media(min-width:641px){.tj{table-layout:fixed}.tj .k1{width:80px}.tj .k2{width:76px}.tj .k4{width:96px}.tj .k6{width:156px}.tj .ta,.tj .tb{overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:400px){.tj .ta,.tj .tb{font-size:12.5px!important}.tj .ta .fl,.tj .tb .fl{width:18px!important;height:12px!important;margin:0 3px!important}.tj td{padding:7px 2px!important}}
 @media(max-width:640px){.tj .st2{display:none}.tj .ta .fl,.tj .tb .fl{width:22px;height:15px;margin:0 4px}.tj .c{width:auto;font-size:12px}.tj td{padding:8px 4px}.tj .sc{width:80px}.tj .sc span{width:26px;height:26px;line-height:24px}.tj .ta,.tj .tb{font-size:14px;white-space:nowrap}.tj .cL{display:none}.tj .cS{display:inline}.tj .c{font-weight:700;width:28px;padding-left:8px}.tj .h{width:52px}.tj .sc{width:72px}.tj .sc span{width:24px;height:24px;line-height:22px;font-size:15px}.tj .sc i{margin:0 3px}}
 .campos,.slot{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
@@ -516,6 +517,7 @@ function ctl(g,j,A,B,ko){
 }
 
 const fotoOk=u=>typeof u==='string'&&(u.startsWith('data:image/')||/^fotos\/[\w.-]+$/.test(u));
+const CG='<colgroup><col class=k1><col class=k2><col><col class=k4><col><col class=k6></colgroup>';
 function tabelaJogos(){
   const jm=+cfg.jogo||12;
   const row=(g,k)=>{const j=J(g.id),A=tm(lado(g,'a')),B=tm(lado(g,'b')),st=j.st||'',h=j.hora||g.hora,a=sc(j,'A'),b=sc(j,'B');
@@ -527,8 +529,8 @@ function tabelaJogos(){
       <td class="st2">${st==='live'?'<em>● Ao vivo</em>':st==='fim'?'Encerrado':''}</td></tr>${gl.length?`<tr class="gr"><td colspan="6">⚽ ${gl.map(esc).join(' · ')}</td></tr>`:''}`};
   let h='';const mr=Math.max(0,...GR.map(g=>g.rod));
   for(let r=1;r<=mr;r++){const gs=GR.filter(g=>g.rod===r).sort((x,y)=>(J(x.id).campo||x.campo)-(J(y.id).campo||y.campo));
-    h+=`<div class="rj"><h3>Rodada ${r}</h3><table class="tj"><tbody>${gs.map(g=>row(g)).join('')}</tbody></table></div>`}
-  h+=`<div class="rj"><h3>Fase final</h3><table class="tj"><tbody>${KO.map(g=>`<tr class="fs"><td colspan="6">${esc(g.fase)}</td></tr>`+row(g,1)).join('')}</tbody></table></div>`;
+    h+=`<div class="rj"><h3>Rodada ${r}</h3><table class="tj">${CG}<tbody>${gs.map(g=>row(g)).join('')}</tbody></table></div>`}
+  h+=`<div class="rj"><h3>Fase final</h3><table class="tj">${CG}<tbody>${KO.map(g=>`<tr class="fs"><td colspan="6">${esc(g.fase)}</td></tr>`+row(g,1)).join('')}</tbody></table></div>`;
   return h;
 }
 function rJogos(){

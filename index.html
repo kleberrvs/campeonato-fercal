@@ -256,7 +256,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 <body>
 <header class="top">
   <nav class="menu" aria-label="Seções"><div class="wrap scroll">
-    <a href="#jogos" style="color:#0669de">Jogos</a><a href="#tabela" style="color:#c4170c">Tabela</a><a href="#noticias" style="color:#e2005a">Notícias</a><a href="#artilharia" style="color:#06a142">Artilharia</a><a href="#selecoes" style="color:#fa6400">Seleções</a><a href="#jogadores" style="color:#0f1a14">Jogadores</a>
+    <a href="#jogos" style="color:#0669de">Jogos</a><a href="#tabela" style="color:#c4170c">Tabela</a><a href="#destaques" style="color:#e2005a">Notícias</a><a href="#artilharia" style="color:#06a142">Artilharia</a><a href="#selecoes" style="color:#fa6400">Seleções</a><a href="#jogadores" style="color:#0f1a14">Jogadores</a>
   </div></nav>
   <div class="gbar"><div class="wrap bar">
     <span></span>
@@ -267,7 +267,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
 
 <a class="hero" href="#jogos"><picture><source media="(min-width:641px)" srcset="fotos/capa-largo.webp"><img src="fotos/capa-169.webp" alt="Banner do FUT Fercal com Josafá, DD e Dudu atrás da taça, domingo 27 de dezembro às 7h30"></picture></a>
 
-<section class="destaque" aria-label="Destaques">
+<section class="destaque" id="destaques" aria-label="Destaques">
   <div class="wrap dg">
     <a class="nc nbig" id="nbig" href="#noticias"></a>
     <div class="side" id="side"></div>
@@ -275,6 +275,13 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
   <div class="wrap" id="maisw" hidden>
     <div class="m3" id="m3"></div>
     <div class="vm"><a class="btnvm" href="#noticias">Ver mais</a></div>
+  </div>
+</section>
+
+<section id="noticias" style="padding-top:0" hidden>
+  <div class="wrap">
+    <h2>Notícias do campeonato</h2>
+    <div class="news" id="news"></div>
   </div>
 </section>
 
@@ -319,13 +326,6 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
   </div>
 </section>
 
-
-<section id="noticias" style="padding-top:0">
-  <div class="wrap">
-    <h2>Notícias do campeonato</h2>
-    <div class="news" id="news"></div>
-  </div>
-</section>
 
 <section id="artilharia" style="padding-top:0">
   <div class="wrap">
@@ -403,7 +403,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
   </div>
 </section>
 
-<div id="pg" class="pg" hidden role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pgbar"><div class="wrap"><a href="#noticias" class="pgv">‹ Voltar</a><span>FUT Fercal</span></div></div><article class="wrap pgc" id="pgC"></article></div>
+<div id="pg" class="pg" hidden role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pgbar"><div class="wrap"><a href="#destaques" class="pgv">‹ Voltar</a><span>FUT Fercal</span></div></div><article class="wrap pgc" id="pgC"></article></div>
 <footer>Campeonato da Fercal · placar atualizado ao vivo pelo organizador<br><button id="adm" hidden style="margin-top:12px">Modo organizador</button></footer>
 <div id="toast"></div>
 
@@ -588,6 +588,7 @@ function rPg(){
   pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';
 }
 addEventListener('hashchange',rPg);
+document.addEventListener('click',e=>{const b=e.target.closest('.btnvm');if(!b)return;e.preventDefault();const s=$('noticias');s.hidden=!s.hidden;b.textContent=s.hidden?'Ver mais':'Ver menos';if(!s.hidden)s.scrollIntoView({behavior:'smooth'})});
 function rNews(){
   $('news').innerHTML=news.length?news.map(n=>{const f=fotoOk(n.foto)?n.foto:'';
     return `<article class="nw${f?'':' sem'}">${f?`<a href="#n=${esc(n.id)}"><img src="${esc(f)}" alt=""></a>`:''}<div class="tx"><a class="nl" href="#n=${esc(n.id)}"><h3>${esc(n.titulo)}</h3><p class="cl">${esc(n.texto)}</p><span class="mais">Ler notícia completa ›</span></a>${adm?`<div class="acts"><button class="sec" data-ne="${esc(n.id)}">Editar</button><button class="sec" data-nd="${esc(n.id)}">Apagar</button></div>`:''}</div></article>`}).join('')

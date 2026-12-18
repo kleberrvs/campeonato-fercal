@@ -56,7 +56,9 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 .big,.nc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;text-decoration:none;background:#0a3d1f}
 .big{justify-content:flex-start;background:#efe6d6}
 .big>img,.nc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero{display:block;background:#efe6d6}.hero picture,.hero img{display:block;width:100%;height:auto}
+.topo{display:block;background:#efe6d6}.topo picture,.topo img{display:block;width:100%;height:auto}
+body.vn>section:not(#noticias),body.vn>.topo,body.vn>footer{display:none!important}
+#noticias{scroll-margin-top:300px}.voltar{display:inline-block;margin:22px 0 4px;font-weight:700;color:var(--gt);text-decoration:none}
 .m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
 .m3 a{text-decoration:none;color:inherit;display:block}.m3 a:hover h3{text-decoration:underline}
 .m3 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9efe9}
@@ -265,21 +267,19 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
   </div></div>
 </header>
 
-<a class="hero" href="#jogos"><picture><source media="(min-width:641px)" srcset="fotos/capa-largo.webp"><img src="fotos/capa-169.webp" alt="Banner do FUT Fercal com Josafá, DD e Dudu atrás da taça, domingo 27 de dezembro às 7h30"></picture></a>
+<a class="topo" href="#jogos"><picture><source media="(min-width:641px)" srcset="fotos/capa-largo.webp"><img src="fotos/capa-169.webp" alt="Banner do FUT Fercal com Josafá, DD e Dudu atrás da taça, domingo 27 de dezembro às 7h30"></picture></a>
 
 <section class="destaque" id="destaques" aria-label="Destaques">
   <div class="wrap dg">
     <a class="nc nbig" id="nbig" href="#noticias"></a>
     <div class="side" id="side"></div>
   </div>
-  <div class="wrap" id="maisw" hidden>
-    <div class="m3" id="m3"></div>
-    <div class="vm"><a class="btnvm" href="#noticias">Ver mais</a></div>
-  </div>
+  <div class="wrap vm"><a class="btnvm" href="#noticias">Ver mais notícias</a></div>
 </section>
 
 <section id="noticias" style="padding-top:0" hidden>
   <div class="wrap">
+    <a class="voltar" href="#destaques">‹ Voltar ao início</a>
     <h2>Notícias do campeonato</h2>
     <div class="news" id="news"></div>
   </div>
@@ -403,7 +403,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
   </div>
 </section>
 
-<div id="pg" class="pg" hidden role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pgbar"><div class="wrap"><a href="#destaques" class="pgv">‹ Voltar</a><span>FUT Fercal</span></div></div><article class="wrap pgc" id="pgC"></article></div>
+<div id="pg" class="pg" hidden role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pgbar"><div class="wrap"><a href="#noticias" class="pgv">‹ Voltar</a><span>FUT Fercal</span></div></div><article class="wrap pgc" id="pgC"></article></div>
 <footer>Campeonato da Fercal · placar atualizado ao vivo pelo organizador<br><button id="adm" hidden style="margin-top:12px">Modo organizador</button></footer>
 <div id="toast"></div>
 
@@ -588,7 +588,8 @@ function rPg(){
   pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';
 }
 addEventListener('hashchange',rPg);
-document.addEventListener('click',e=>{const b=e.target.closest('.btnvm');if(!b)return;e.preventDefault();const s=$('noticias');s.hidden=!s.hidden;b.textContent=s.hidden?'Ver mais':'Ver menos';if(!s.hidden)s.scrollIntoView({behavior:'smooth'})});
+function rVn(){const on=location.hash==='#noticias';const was=document.body.classList.contains('vn');document.body.classList.toggle('vn',on);$('noticias').hidden=!on;if(on){scrollTo(0,0);setTimeout(()=>scrollTo(0,0),50)}else if(was&&location.hash==='#destaques')$('destaques').scrollIntoView()}
+addEventListener('hashchange',rVn);rVn();
 function rNews(){
   $('news').innerHTML=news.length?news.map(n=>{const f=fotoOk(n.foto)?n.foto:'';
     return `<article class="nw${f?'':' sem'}">${f?`<a href="#n=${esc(n.id)}"><img src="${esc(f)}" alt=""></a>`:''}<div class="tx"><a class="nl" href="#n=${esc(n.id)}"><h3>${esc(n.titulo)}</h3><p class="cl">${esc(n.texto)}</p><span class="mais">Ler notícia completa ›</span></a>${adm?`<div class="acts"><button class="sec" data-ne="${esc(n.id)}">Editar</button><button class="sec" data-nd="${esc(n.id)}">Apagar</button></div>`:''}</div></article>`}).join('')
@@ -731,8 +732,7 @@ function rDestaque(){
   const extra=[`<a class="nc" href="#tabela"><div><h3>${lider.J?'Classificação: '+esc(lider.t.nome)+' lidera com '+lider.P+' pontos':'Classificação: tudo zerado até o dia 27'}</h3><p>Veja a tabela completa do campeonato</p></div></a>`,
     `<a class="nc" href="#jogadores" style="background:#0f5f33"><div><h3>${(cfg.inscritos||[]).length} jogadores confirmados</h3><p>Confira a lista de quem vai jogar</p></div></a>`];
   $('side').innerHTML=[...cards,...extra].slice(0,2).join('');
-  const m=news.slice(3,6);$('maisw').hidden=!m.length;
-  $('m3').innerHTML=m.map(n=>`<a href="#n=${esc(n.id)}">${ok(n.foto)?`<img src="${esc(n.foto)}" alt="">`:''}<h3>${esc(n.titulo)}</h3>${n.texto?`<p>${esc(n.texto)}</p>`:''}</a>`).join('');
+
 }
 const render0=render;render=()=>{render0();rSort();rDestaque()};
 buildGR();render();setInterval(rCd,1000);

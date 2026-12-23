@@ -587,7 +587,7 @@ function rPg(){
   const f=fotoOk(n.foto)?n.foto:'';
   const dt=n.ts?new Date(n.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' ·'):'';
   const out=news.filter(x=>x.id!==n.id).slice(0,3).map(x=>`<a class="pgo" href="#n=${esc(x.id)}">${fotoOk(x.foto)?`<img src="${esc(x.foto)}" alt="">`:''}<b>${esc(x.titulo)}</b></a>`).join('');
-  $('pgC').innerHTML=`<span class="pgk">Notícias</span><h1 id="pgT">${esc(n.titulo)}</h1>${dt?`<p class="pgd">${esc(dt)}</p>`:''}<a class="pgw" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n.titulo+' '+shareUrl(n.id))}">Compartilhar no WhatsApp</a>${f?`<img class="pgi" src="${esc(f)}" alt="">`:''}<div class="pgt">${esc(n.texto)}</div>${out?`<h3 class="pgm">Mais notícias</h3><div class="pgl">${out}</div>`:''}`;
+  $('pgC').innerHTML=`<span class="pgk">Notícias</span><h1 id="pgT">${esc(n.titulo)}</h1>${dt?`<p class="pgd">${esc(dt)}</p>`:''}<a class="pgw" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n.titulo+' '+shareUrl(n.id))}">Compartilhar no WhatsApp</a>${f?`<img class="pgi" src="${esc(f)}" alt="">`:''}<div class="pgt">${esc(n.texto)}</div>${out?`<h3 class="pgm">Mais notícias</h3><div class="pgl">${out}</div>`:''}<p style="text-align:center;margin:28px 0 8px"><a class="btnvm" href="#noticias">Ver todas as notícias</a></p>`;
   pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';
 }
 addEventListener('hashchange',rPg);

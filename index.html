@@ -583,9 +583,9 @@ function rArt(){
 }
 const cardTime=(t,list,cls='')=>`<div class="time" style="--c:${/^#[0-9a-f]{3,8}$/i.test(t.cor)?t.cor:'#888'}"><header>${flag(t.flag,t.cor)}<div><h3>${esc(t.nome)}</h3><small>Camisa: ${esc(t.camisa||'—')}</small></div></header>${list.length?`<ol class="${cls}">${list.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'<div class="vazio">Elenco a definir</div>'}</div>`;
 function rTimes(){$('times').innerHTML=cfg.times.map(t=>{const l=[...(t.jogadores||[])];while(l.length<7)l.push('Jogador '+(l.length+1));return cardTime(t,l)}).join('')}
-const SHARE=["n17", "n16", "n14", "n15", "n13", "n12", "n11", "n9", "n8", "n7", "n6", "n5", "n4", "n3", "n2", "n1"];const shareUrl=id=>SHARE.includes(id)?'https://kleberrvs.github.io/campeonato-fercal/n/'+id+'.html':'https://kleberrvs.github.io/campeonato-fercal/#n='+id;
 function corpo(t){return String(t||'').split(/\n*\[foto:([\w.\/-]+)(?:\|([^\]]*))?\]\n*/).map((p,i)=>i%3===0?esc(p):i%3===1?(fotoOk(p)?`<figure class="pgf"><img src="${esc(p)}" alt="">`:'<figure class="pgf">'):`${p?`<figcaption>${esc(p)}</figcaption>`:''}</figure>`).join('')}
 function semFoto(t){return String(t||'').replace(/\n*\[foto:[^\]]*\]\n*/g,' ')}
+const SHARE=["n17", "n16", "n14", "n15", "n13", "n12", "n11", "n9", "n8", "n7", "n6", "n5", "n4", "n3", "n2", "n1"];const shareUrl=id=>SHARE.includes(id)?'https://kleberrvs.github.io/campeonato-fercal/n/'+id+'.html':'https://kleberrvs.github.io/campeonato-fercal/#n='+id;
 function rPg(){
   const m=location.hash.match(/^#n=([\w-]+)$/),pg=$('pg');
   const n=m&&news.find(x=>x.id===m[1]);
@@ -748,7 +748,10 @@ buildGR();render();setInterval(rCd,1000);
 
 // ---- banco ao vivo (Firebase) ----
 (async()=>{
-  const C=window.FB_CONFIG;if(!C||!window.firebase){rNews();rDestaque();return}
+  const C=window.FB_CONFIG;if(!C||!window.firebase){rNews();rDestaque();
+    // sem Firebase: placar e gols vêm do arquivo resultados.json, conferido a cada 30 s
+    let ant='';const busca=async()=>{try{const r=await fetch('resultados.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(t!==ant){jogos=JSON.parse(t);ant=t;render()}}catch(e){console.warn(e)}};
+    busca();setInterval(busca,30000);return}
   firebase.initializeApp(C);db=firebase.firestore();
   const tmo=setTimeout(()=>{if(!ready)$('aviso').textContent='Não consegui buscar o placar ao vivo ainda. Confira sua internet; a página tenta de novo sozinha.'},10000);
   let got=0;const ok=s=>{if(!s.metadata.fromCache&&++got>=3){ready=true;clearTimeout(tmo);$('aviso').textContent=''}};

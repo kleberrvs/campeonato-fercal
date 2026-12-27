@@ -575,7 +575,7 @@ function rTabela(){
   t.map((r,i)=>`<tr class="${i<2?'z':''}"><td class="pos">${i+1}</td><td class="t"><span>${flag(r.t.flag,r.t.cor)}${esc(r.t.nome)}</span></td><td class="p">${r.P}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${r.GP}</td><td>${r.GC}</td><td>${r.SG>0?'+':''}${r.SG}</td><td>${r.CA}</td></tr>`).join('')+'</tbody>';
 }
 function rArt(){
-  const m={};[...GR,...KO].forEach(g=>{const j=J(g.id);[['A','a'],['B','b']].forEach(([s,l])=>{const tid=lado(g,l);(j['gols'+s]||[]).forEach(n=>{if(/^gol contra/i.test(n))return;const k=tid+'|'+n;m[k]=m[k]||{n,t:tm(tid),q:0};m[k].q++})})});
+  const m={};[...GR,...KO].forEach(g=>{const j=J(g.id);[['A','a'],['B','b']].forEach(([s,l])=>{const tid=lado(g,l);(j['gols'+s]||[]).forEach(n=>{if(/^(gol contra|autor a confirmar)/i.test(n))return;const k=tid+'|'+n;m[k]=m[k]||{n,t:tm(tid),q:0};m[k].q++})})});
   const L=Object.values(m).sort((a,b)=>b.q-a.q||a.n.localeCompare(b.n)).slice(0,10),mx=L[0]?.q||1;
   while(L.length<10)L.push({n:'Jogador '+(L.length+1),t:null,q:0,v:1});
   const gs=q=>q===1?'1 gol':q+' gols';

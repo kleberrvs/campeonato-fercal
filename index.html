@@ -293,7 +293,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
   <div class="wrap">
     <h2>Classificação</h2>
     <div class="scroll"><table id="tab"></table></div>
-    <div class="leg small"><span>Faixa amarela: 1º e 2º vão à final, 3º e 4º disputam o 3º lugar</span><span>Desempate: pontos, vitórias, saldo, gols feitos, menos cartões</span></div>
+    <div class="leg small"><span>Faixa amarela: os 4 primeiros vão à semifinal (1º x 4º e 2º x 3º)</span><span>Desempate: pontos, vitórias, saldo, gols feitos, menos cartões</span></div>
   </div>
 </section>
 
@@ -450,7 +450,7 @@ const DEF={nome:'FUT Fercal',data:'2026-12-27',hora:'07:30',jogo:15,troca:8,loca
 
 // fase de grupos: todos contra todos (método do círculo), 2 campos, jogos de cfg.dur minutos
 let GR=[];
-const KO=[{id:'f3',fase:'Disputa de 3º lugar',campo:2,a:'P3',b:'P4'},{id:'fin',fase:'Final',campo:1,a:'P1',b:'P2'}];
+const KO=[{id:'sf1',fase:'Semifinal 1',campo:1,a:'P1',b:'P4'},{id:'sf2',fase:'Semifinal 2',campo:2,a:'P2',b:'P3'},{id:'fin',fase:'Final',campo:1,a:'W:sf1',b:'W:sf2'}];
 const addMin=(h,m)=>{const [H,M]=String(h||'08:00').split(':').map(Number),t=H*60+M+m;return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 function buildGR(){
   const ids=cfg.times.map(t=>t.id),L=[...ids];if(L.length%2)L.push(null);
@@ -476,12 +476,12 @@ function buildGR(){
   const FIX5=[[[0,1],[2,3]],[[0,2],[1,4]],[[0,3],[2,4]],[[0,4],[1,3]],[[1,2],[3,4]]];
   const FIX=ids.length===6?FIX6:ids.length===5?FIX5:null;
   if(FIX){const out=[];let q=0;FIX.forEach((p,x)=>p.forEach(([a,b],i)=>out.push({id:'g'+(++q),a:ids[x%2?b:a],b:ids[x%2?a:b],rod:x+1,campo:i+1,hora:addMin(cfg.hora,x*dur)})));
-    GR=out;const fim=FIX.length*dur;KO[0].hora=addMin(cfg.hora,fim);KO[1].hora=addMin(cfg.hora,fim);return}
+    GR=out;const fim=FIX.length*dur;KO[0].hora=KO[1].hora=addMin(cfg.hora,fim);KO[2].hora=addMin(cfg.hora,fim+(+cfg.jogo||15)+(+cfg.troca||8));return}
   let best=encaixa(todos);
   for(let it=0;it<600;it++){const l=[...todos];for(let i=l.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[l[i],l[j]]=[l[j],l[i]]}const r=encaixa(l);if(r[0]<best[0])best=r}
   const out=[];best[1].forEach((p,x)=>p.forEach((g,i)=>out.push({...g,rod:x+1,campo:i+1,hora:addMin(cfg.hora,x*dur)})));
   const slot=best[1].length;GR=out;const fim=slot*dur;
-  KO[0].hora=addMin(cfg.hora,fim);KO[1].hora=addMin(cfg.hora,fim);
+  KO[0].hora=KO[1].hora=addMin(cfg.hora,fim);KO[2].hora=addMin(cfg.hora,fim+(+cfg.jogo||15)+(+cfg.troca||8));
 }
 const EXT=['zero','uma','duas','três','quatro','cinco','seis','sete','oito','nove','dez'];
 const LBL={P1:'1º colocado',P2:'2º colocado',P3:'3º colocado',P4:'4º colocado','W:sf1':'Vencedor semi 1','W:sf2':'Vencedor semi 2','L:sf1':'Perdedor semi 1','L:sf2':'Perdedor semi 2'};
@@ -556,7 +556,7 @@ function tabelaJogos(){
   return h;
 }
 function rJogos(){
-  const jm=+cfg.jogo||15,tr=+(cfg.troca??8),fimF=addMin(KO[1].hora,jm);
+  const jm=+cfg.jogo||15,tr=+(cfg.troca??8),fimF=addMin(KO.at(-1).hora,jm);
   $('tempos').innerHTML=`<div><b>${jm} min</b><span>cada jogo, corrido</span></div><div><b>${tr} min</b><span>de troca entre uma partida e outra</span></div><div><b>${esc(hh(cfg.hora||'08:00'))}</b><span>primeiro jogo</span></div><div><b>${esc(hh(fimF))}</b><span>fim da final (previsão)</span></div>`;
   if(!adm){$('lista').innerHTML=tabelaJogos();return}
   const cel=(g,k)=>g?cardJogo(g,k):'<div class="vago">Sem jogo neste campo</div>';
@@ -572,7 +572,7 @@ function rJogos(){
 function rTabela(){
   const t=tabela();
   $('tab').innerHTML=`<thead><tr><th>#</th><th style="text-align:left">Seleção</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>CA</th></tr></thead><tbody>`+
-  t.map((r,i)=>`<tr class="${i<2?'z':''}"><td class="pos">${i+1}</td><td class="t"><span>${flag(r.t.flag,r.t.cor)}${esc(r.t.nome)}</span></td><td class="p">${r.P}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${r.GP}</td><td>${r.GC}</td><td>${r.SG>0?'+':''}${r.SG}</td><td>${r.CA}</td></tr>`).join('')+'</tbody>';
+  t.map((r,i)=>`<tr class="${i<4?'z':''}"><td class="pos">${i+1}</td><td class="t"><span>${flag(r.t.flag,r.t.cor)}${esc(r.t.nome)}</span></td><td class="p">${r.P}</td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${r.GP}</td><td>${r.GC}</td><td>${r.SG>0?'+':''}${r.SG}</td><td>${r.CA}</td></tr>`).join('')+'</tbody>';
 }
 function rArt(){
   const m={};[...GR,...KO].forEach(g=>{const j=J(g.id);[['A','a'],['B','b']].forEach(([s,l])=>{const tid=lado(g,l);(j['gols'+s]||[]).forEach(n=>{if(/^(gol contra|autor a confirmar)/i.test(n))return;const k=tid+'|'+n;m[k]=m[k]||{n,t:tm(tid),q:0};m[k].q++})})});
